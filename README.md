@@ -1,11 +1,11 @@
-# Solstice-Pod-Linux (Mainline Linux 6.12 for Mersive Solstice Pod Gen3 / SP8096)
+# OpenPod Linux (Mainline Linux 6.12 for Mersive Solstice Pod Gen3 / SP8096)
 
 Mainline Linux `6.12.22` LTS port for the **Mersive Solstice Pod Gen3** (`SP8096` / Qualcomm `APQ8096` / `MSM8996`), supporting Debian 12 desktop/server operation and live front-panel **1080p60 HDMI video + 48 kHz stereo audio capture** via the onboard Toshiba `TC358840` HDMI-to-CSI2 bridge.
 
-For the full cross-project guide and hardware overview, see **[Solstice Pod Hub](https://notadeviamameatpopsicle.github.io/Solstice-Pod-Hub/)**.  
-For the Android 15 (LineageOS 22.2) port, see **[Solstice-Pod-Android](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android)**.  
-For the standalone Android TV wireless collaboration app (`io.openpod.tv`, `v1.0.0`), see **[OpenPod](https://github.com/NotADevIAmaMeatPopsicle/OpenPod)**.  
-For the cross-platform Rust flashing/backup utility, see **[Pod-Patcher](https://github.com/NotADevIAmaMeatPopsicle/Pod-Patcher)**.
+For the full cross-project guide and hardware overview, see **[OpenPod Hub](https://notadeviamameatpopsicle.github.io/OpenPod-Hub/)**.  
+For the Android 15 (LineageOS 22.2) port, see **[OpenPod Android](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android)**.  
+For the standalone Android TV wireless collaboration app (`io.openpod.tv`, `v1.0.0`), see **[OpenPod Conference](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference)**.  
+For the cross-platform Rust flashing/backup utility, see **[OpenPod Patcher](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Patcher)**.
 
 ## Hardware Status (Verified Stable Baseline on SP8096 Hardware)
 
@@ -20,10 +20,16 @@ For the cross-platform Rust flashing/backup utility, see **[Pod-Patcher](https:/
 
 ## Experimental Work (RAM-Boot First)
 
-Debian 12 with the `729.6 MHz` CPU cap and `214 MHz` GPU cap remains the verified stable baseline (and the layout expected by **Pod-Patcher**). Two experimental tracks live under `experimental/` for single-Pod testing via `fastboot boot`:
+Debian 12 with the `729.6 MHz` CPU cap and `214 MHz` GPU cap remains the verified stable baseline (and the layout expected by **OpenPod Patcher**). Two experimental tracks live under `experimental/` for single-Pod testing via `fastboot boot`:
 
 - **Nominal CPU OPPs & `65 °C` (`149 °F`) passive cooling map ([`experimental/cpu-opp-thermal/`](experimental/cpu-opp-thermal/README.md)):** Unlocks **`1,228.8 MHz` (`cluster0`) / `1,248.0 MHz` (`cluster1`)** with `cpufreq` passive throttling at `65 °C` (`149 °F`) while leaving the GPU at `214 MHz` and `VDD_APCC`/`VDD_GFX` at `980 mV`. Tested with RAM-boot SHA-256 and xorshift checks plus cold-boot thermal throttling/recovery, but downstream `VDD_APCC` APM/memory-accelerator controls and sustained physical-HDMI workloads are not yet verified. Higher GPU clocks (`315 MHz`) are also still unverified.
 - **Ubuntu 26.04 KDE Plasma Desktop ([`experimental/ubuntu26-plasma/`](experimental/ubuntu26-plasma/README.md)):** Host build and RAM-boot scripts for Ubuntu 26.04 ARM64 + Plasma X11 (USB `POD_UBU26` or resized onto `7 GiB` eMMC `userdata`). Booted SDDM/Plasma with `FD530` (`214 MHz`) and PipeWire; sustained physical-HDMI workloads remain unverified.
+
+## Community One-KVM Setup
+
+On the SP8096 front USB-C port, birwin88 reported that the default One-KVM gadget configuration failed to bind with both mouse functions enabled. Disabling the extra relative mouse with `otg.devices.hid.mouse_alt.start: false` let the keyboard, absolute mouse, and virtual ISO storage bind together over USB 2.0. [birwin88's One-KVM repository](https://github.com/birwin88/solstice-pod-onekvm)
+
+The same project reports a workaround for HDMI hotplug lockups. See the [HDMI capture notes](hdmi-capture/README.md#hdmi-hotplug-with-one-kvm). **Qualcomm Venus hardware H.264 encoding remains experimental.**
 
 ## Repository Layout
 

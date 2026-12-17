@@ -2,7 +2,7 @@
 
 Reproducible host-side build scripts for running **Ubuntu 26.04 (Resolute) ARM64 + KDE Plasma X11** on the SP8096 under the mainline Linux `6.12.22` kernel.
 
-> **Status: Experimental.** Debian 12 XFCE/Server remains the stable baseline supported by **Pod-Patcher** (`3072 MiB` eMMC `system` layout). Ubuntu 26.04 Plasma images exceed `system` capacity (`~4 GiB` installed) and were tested via `fastboot boot` to USB (`LABEL=POD_UBU26`) or resized onto internal eMMC `userdata` (`mmcblk0p46`, `7 GiB`, `LABEL=POD_UBU_EMMC`).
+> **Status: Experimental.** Debian 12 XFCE/Server remains the stable baseline supported by **OpenPod-Patcher** (`3072 MiB` eMMC `system` layout). Ubuntu 26.04 Plasma images exceed `system` capacity (`~4 GiB` installed) and were tested via `fastboot boot` to USB (`LABEL=POD_UBU26`) or resized onto internal eMMC `userdata` (`mmcblk0p46`, `7 GiB`, `LABEL=POD_UBU_EMMC`).
 
 ## Host Prerequisites
 
@@ -11,7 +11,7 @@ Run on an Ubuntu/Debian x86_64 host (or WSL2) with:
 - `curl`, `gpgv`, `ubuntu-archive-keyring`, `qemu-user-static`, `binfmt-support`
 - `zstd`, `e2fsprogs`, `cpio`, `gzip`, `openssl`, `python3`
 - An existing signed SP8096 Linux `6.12.22` boot image (`BASE_BOOT_IMG`) and matching kernel modules archive (`$WORK_DIR/live-modules.tar.gz`)
-- `pack-pod-boot.py` (from **[Solstice-Pod-Android](https://github.com/NotADevIAmaMeatPopsicle/Solstice-Pod-Android)** `kernel/scripts/pack-pod-boot.py`) and an AOSP `verity.pem` key (`VERITY_KEY`)
+- `pack-pod-boot.py` (from **[OpenPod-Android](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android)** `kernel/scripts/pack-pod-boot.py`) and an AOSP `verity.pem` key (`VERITY_KEY`)
 
 ## Build & Stage Workflow
 

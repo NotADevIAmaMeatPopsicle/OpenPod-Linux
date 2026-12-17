@@ -56,6 +56,12 @@ v4l2-ctl -d /dev/video0 --stream-mmap=4 --stream-count=240 --stream-to=/dev/null
 arecord -D hw:0,2 -f S16_LE -r 48000 -c 2 -d 3 /tmp/hdmi_in.wav
 ```
 
+## HDMI Hotplug with One-KVM
+
+birwin88 reported that repeated `VIDIOC_STREAMON` calls without a locked HDMI signal could leave the Qualcomm CCI bus unresponsive. The One-KVM watcher waits for stable HDMI timings before configuring the capture pipeline. Its streamer wrapper waits for that configuration before opening the capture device and exits on device errors so capture can wait for the next signal lock. The watcher also includes CCI recovery for the reported `Chip ID: 0x00` failure. This workaround was reported on the contributor's SP8096 setup. [birwin88's One-KVM repository](https://github.com/birwin88/solstice-pod-onekvm)
+
+**Qualcomm Venus hardware H.264 encoding remains experimental.** The raw HDMI capture results below cover the capture pipeline. Sustained Venus encoding and recovery across hotplug or sleep/wake still need verification.
+
 ## Hardware Verification Summary
 
 - **Video:** Sustained 240-frame `1920×1080` UYVY streaming at **59.98 fps** (`4,147,200` bytes/frame), visually verified full-color output with zero tearing, stride errors, overflows, or SMMU faults.

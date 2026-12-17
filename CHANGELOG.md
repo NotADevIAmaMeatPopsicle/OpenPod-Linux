@@ -1,11 +1,15 @@
 # Changelog
 
-All notable changes to **Solstice-Pod-Linux** are recorded in this file.
+All notable changes to **OpenPod Linux** are recorded in this file.
 
-## [Unreleased] - 2026-12-09
+## [Unreleased]
+
+### Added
+- **Community One-KVM notes (`README.md`, `hdmi-capture/README.md`):** Documented `birwin88`'s USB OTG gadget mouse workaround (`otg.devices.hid.mouse_alt.start: false`) and HDMI hotplug lockup notes for One-KVM on SP8096.
 
 ### Changed
-- **Documentation & cross-links refresh (`README.md`, `hdmi-capture/README.md`, `docs/CLUSTER.md`, `docs/index.html`):** Added link to **[Solstice Pod Hub](https://notadeviamameatpopsicle.github.io/Solstice-Pod-Hub/)**, updated `OpenPod` cross-links to `v1.0.0` (Android TV APK), scoped HDMI-IN capture notes to Mainline Linux V4L2/ALSA, and scrubbed remaining em dashes.
+- **Unified OpenPod suite branding:** Renamed repository branding to **OpenPod Linux** and updated cross-project links across docs and showcase pages to **OpenPod Hub**, **OpenPod Android**, **OpenPod Conference**, and **OpenPod Patcher**.
+- **Documentation & cross-links refresh (`README.md`, `hdmi-capture/README.md`, `docs/CLUSTER.md`, `docs/index.html`):** Added link to **[OpenPod Hub](https://notadeviamameatpopsicle.github.io/OpenPod-Hub/)**, updated `OpenPod Conference` cross-links to `v1.0.0` (Android TV APK), scoped HDMI-IN capture notes to Mainline Linux V4L2/ALSA, and scrubbed remaining em dashes.
 
 ## [2026-12-08]
 

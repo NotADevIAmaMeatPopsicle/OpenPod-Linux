@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions to **Solstice-Pod-Linux** are welcome. Please keep the following guidelines in mind when opening a pull request:
+Contributions to **OpenPod-Linux** are welcome. Please keep the following guidelines in mind when opening a pull request:
 
 1. **Developer Certificate of Origin (DCO):** Every commit must include a `Signed-off-by:` trailer certifying that you have the right to submit the contribution under this repository's license (`git commit -s`). See [developercertificate.org](https://developercertificate.org/).
 2. **Kernel testing & layout checks:** Test custom kernels and DTBs with `fastboot boot` (RAM boot) before flashing eMMC, and keep the uncompressed ARM64 kernel `text_offset + image_size` below the stock LK bootloader's `0x2000000` (32 MiB) limit.
