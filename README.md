@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/images/openpod-seed-pod.png" width="96" alt="OpenPod seed-pod icon">
+</p>
+
 # OpenPod Linux (Mainline Linux 6.12 for Mersive Solstice Pod Gen3 / SP8096)
 
 Mainline Linux `6.12.22` LTS port for the **Mersive Solstice Pod Gen3** (`SP8096` / Qualcomm `APQ8096` / `MSM8996`), supporting Debian 12 desktop/server operation and live front-panel **1080p60 HDMI video + 48 kHz stereo audio capture** via the onboard Toshiba `TC358840` HDMI-to-CSI2 bridge.
