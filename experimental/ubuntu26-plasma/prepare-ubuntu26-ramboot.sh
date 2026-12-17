@@ -7,7 +7,7 @@ set -euo pipefail
 #
 # Required environment variables:
 #   BASE_BOOT_IMG     Path to an existing signed SP8096 Linux 6.12 boot image
-#   PACK_BOOT_SCRIPT  Path to pack-pod-boot.py (from Solstice-Pod-Android)
+#   PACK_BOOT_SCRIPT  Path to pack-pod-boot.py (from OpenPod-Android)
 #   VERITY_KEY        Path to an AOSP verity signing key (.pem)
 #
 # Optional environment variables:
