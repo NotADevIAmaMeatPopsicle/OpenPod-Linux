@@ -26,6 +26,59 @@ for i in 1 2 3 4 5 6; do
     sleep 1
 done
 
+# Provision factory Ethernet MAC from /persist/eth.txt (strictly read-only) on first boot
+provision_factory_eth_mac() {
+    LINK_FILE="/newroot/etc/systemd/network/10-enP2p1s0.link"
+    [ -f "$LINK_FILE" ] && return 0
+
+    PERSIST_DEV=""
+    for ue in /sys/class/block/mmcblk0p*/uevent; do
+        [ -r "$ue" ] || continue
+        if grep -qx 'PARTNAME=persist' "$ue" 2>/dev/null; then
+            DEVNAME="$(sed -n 's/^DEVNAME=//p' "$ue" | head -n 1)"
+            [ -n "$DEVNAME" ] && [ -b "/dev/$DEVNAME" ] && PERSIST_DEV="/dev/$DEVNAME" && break
+        fi
+    done
+    [ -n "$PERSIST_DEV" ] || return 0
+
+    mkdir -p /mnt/persist
+    if ! mount -t ext4 -o ro,noload "$PERSIST_DEV" /mnt/persist 2>/dev/null; then
+        return 0
+    fi
+
+    RAW_MAC=""
+    if [ -r /mnt/persist/eth.txt ]; then
+        RAW_MAC="$(tr -d ' \t\r\n' </mnt/persist/eth.txt 2>/dev/null | tr 'A-F' 'a-f')"
+    fi
+    umount /mnt/persist 2>/dev/null || true
+
+    # Accept either xx:xx:xx:xx:xx:xx or bare 12-hex xxxxxxxxxxxx
+    case "$RAW_MAC" in
+        [0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f])
+            RAW_MAC="$(echo "$RAW_MAC" | sed 's/\(..\)\(..\)\(..\)\(..\)\(..\)\(..\)/\1:\2:\3:\4:\5:\6/')"
+            ;;
+    esac
+
+    # Validate unicast non-zero MAC (first octet LSB must be 0 -> even second hex char)
+    case "$RAW_MAC" in
+        00:00:00:00:00:00|ff:ff:ff:ff:ff:ff) return 0 ;;
+        [0-9a-f][02468ace]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]:[0-9a-f][0-9a-f]) ;;
+        *) return 0 ;;
+    esac
+
+    echo "sp8096-init: Applying factory Ethernet MAC from persist/eth.txt ($LINK_FILE)..."
+    mkdir -p /newroot/etc/systemd/network
+    cat >"$LINK_FILE" <<EOF
+[Match]
+Driver=atl1c
+
+[Link]
+NamePolicy=keep kernel database onboard slot path
+MACAddress=$RAW_MAC
+EOF
+    sync
+}
+
 if [ -n "$ROOTDEV" ]; then
     echo "sp8096-init: Mounting persistent rootfs $ROOTDEV (LABEL=SP8096_ROOT)..."
     if mount -t ext4 -o rw,noatime "$ROOTDEV" /newroot && { [ -x /newroot/lib/systemd/systemd ] || [ -x /newroot/sbin/init ]; }; then
@@ -41,6 +94,7 @@ if [ -n "$ROOTDEV" ]; then
                 sync
             fi
         fi
+        provision_factory_eth_mac
         mount --move /dev /newroot/dev 2>/dev/null || true
         mount --move /proc /newroot/proc 2>/dev/null || true
         mount --move /sys /newroot/sys 2>/dev/null || true

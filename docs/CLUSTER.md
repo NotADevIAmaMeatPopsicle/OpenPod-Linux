@@ -41,9 +41,10 @@ All cluster nodes boot **100% natively into Mainline Linux `6.12.22`** directly 
 ## Mandatory Per-Node Provisioning (Avoiding MAC & DHCP Collisions)
 
 ### 1. Blank `AR8151` Ethernet EEPROM MAC Collision
-On SP8096 boards, the onboard Atheros `AR8151` (`atl1c`, `enP2p1s0`) does not carry a permanent MAC in its EEPROM. Under mainline Linux 6.12, multiple Pods can boot with the **exact same default/PRNG MAC address** (and if flashed from the same `rootfs.simg`, the **same `/etc/machine-id`**), causing NetworkManager to request the same DHCP lease on every Pod simultaneously.
+On SP8096 boards, the onboard Atheros `AR8151` (`atl1c`, `enP2p1s0`) does not carry a permanent MAC in its EEPROM. Instead, Mersive stores each unit's real factory Ethernet MAC in plain text at `/persist/eth.txt`. Under mainline Linux 6.12 without a `.link` rule, multiple Pods boot with the **exact same default/PRNG MAC address** (and if flashed from the same `rootfs.simg`, the **same `/etc/machine-id`**), causing NetworkManager to request the same DHCP lease on every Pod simultaneously.
 
-On every newly flashed worker node (via front USB-C `g_serial` `/dev/ttyGS0` or initial SSH), assign a unique hostname, regenerate `/etc/machine-id` and SSH host keys, expand `/` to the full 3 GiB `system` partition, and pin a unique locally-administered MAC (`02:80:96:00:00:0X`):
+- **Automatic fix on `main` (`initramfs/initramfs-init.sh`):** Boot images built from `main` mount `persist` strictly read-only (`ro,noload`) before `switch_root`, read `/eth.txt`, validate the unicast MAC, unmount immediately, and write `/etc/systemd/network/10-enP2p1s0.link` (`Driver=atl1c`) if it does not already exist. You still need a unique hostname, `/etc/machine-id`, and SSH host keys per cloned worker.
+- **Manual setup (for `linux-v0.1.1` prebuilt images or custom MACs):** On every newly flashed worker node (via front USB-C `g_serial` `/dev/ttyGS0` or initial SSH), assign a unique hostname, regenerate `/etc/machine-id` and SSH host keys, expand `/` to the full 3 GiB `system` partition, and pin a unique MAC (either from `/persist/eth.txt` or a locally-administered `02:80:96:00:00:0X`):
 
 ```bash
 NODE=pod-node-02

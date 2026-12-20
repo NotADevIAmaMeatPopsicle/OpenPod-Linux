@@ -5,6 +5,7 @@ All notable changes to **OpenPod Linux** are recorded in this file.
 ## [Unreleased]
 
 ### Added
+- **Automatic factory Ethernet MAC provisioning (`initramfs/initramfs-init.sh`, `docs/CLUSTER.md`):** On first boot before `switch_root`, if `/etc/systemd/network/10-enP2p1s0.link` does not already exist, initramfs locates the `persist` partition via sysfs `PARTNAME=persist`, mounts it strictly read-only (`ext4 -o ro,noload`), reads and validates the unit's factory MAC from `/persist/eth.txt`, unmounts immediately, and writes `10-enP2p1s0.link` (`Driver=atl1c`) so multiple Pods never collide on Ethernet MACs (fixes #2, credit `@birwin88`).
 - **Community One-KVM notes (`README.md`, `hdmi-capture/README.md`):** Documented `birwin88`'s USB OTG gadget mouse workaround (`otg.devices.hid.mouse_alt.start: false`) and HDMI hotplug lockup notes for One-KVM on SP8096.
 
 ### Changed
