@@ -7,7 +7,7 @@
 Mainline Linux `6.12.22` LTS port for the **Mersive Solstice Pod Gen3** (`SP8096` / Qualcomm `APQ8096` / `MSM8996`), supporting Debian 12 desktop/server operation and live front-panel **1080p60 HDMI video + 48 kHz stereo audio capture** via the onboard Toshiba `TC358840` HDMI-to-CSI2 bridge.
 
 For the full cross-project guide and hardware overview, see **[OpenPod Hub](https://notadeviamameatpopsicle.github.io/OpenPod-Hub/)**.  
-For the source-buildable Android 15 (LineageOS 22.2 Native Android TV Rev 4, `0001`-`0037` patches) port, see **[OpenPod Android](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android)**.  
+For the source-buildable Android 15 (LineageOS 22.2 Native Android TV Rev 4, `0001`-`0038` patches) port, see **[OpenPod Android](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Android)**.  
 For the standalone Android TV wireless collaboration app (`io.openpod.tv`, `v1.0.0`), see **[OpenPod Conference](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Conference)**.  
 For the cross-platform Rust flashing/backup utility, see **[OpenPod Patcher](https://github.com/NotADevIAmaMeatPopsicle/OpenPod-Patcher)**.
 
